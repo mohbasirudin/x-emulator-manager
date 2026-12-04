@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased select-none dark:bg-neutral-950 dark:text-neutral-100;
+}
+
+/* Tailwind 4 resets buttons to the default cursor; restore the pointer for clickable elements. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+}
