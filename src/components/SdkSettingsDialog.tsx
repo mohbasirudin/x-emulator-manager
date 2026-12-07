@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getVersion } from "@tauri-apps/api/app";
 import { open } from "@tauri-apps/plugin-dialog";
 import { FolderPlus, Trash2, X } from "lucide-react";
 import {
@@ -26,6 +27,13 @@ export function SdkSettingsDialog({ onClose, onSdkChanged }: SdkSettingsDialogPr
   const [overview, setOverview] = useState<SdkPathsOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  const [version, setVersion] = useState<string | null>(null);
+
+  useEffect(() => {
+    getVersion()
+      .then(setVersion)
+      .catch(() => setVersion(null));
+  }, []);
 
   // Close on Escape.
   useEffect(() => {
@@ -116,15 +124,18 @@ export function SdkSettingsDialog({ onClose, onSdkChanged }: SdkSettingsDialogPr
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={() => void chooseFolder()}
-          disabled={isBusy}
-          className="mt-4 inline-flex items-center gap-1.5 self-end rounded-md border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
-        >
-          <FolderPlus className="size-3.5" aria-hidden />
-          Add SDK folder
-        </button>
+        <div className="mt-4 flex items-center gap-2">
+          {version && <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Version {version}</span>}
+          <button
+            type="button"
+            onClick={() => void chooseFolder()}
+            disabled={isBusy}
+            className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
+          >
+            <FolderPlus className="size-3.5" aria-hidden />
+            Add SDK folder
+          </button>
+        </div>
       </section>
     </div>
   );
